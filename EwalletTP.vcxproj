@@ -123,7 +123,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BusinessWallet.cpp" />
     <ClCompile Include="EwalletTP.cpp" />
+    <ClCompile Include="PremiumBusinessWallet.cpp" />
+    <ClCompile Include="PremiumWallet.cpp" />
+    <ClCompile Include="tandardWallet.cpp" />
+    <ClCompile Include="Wallet.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BusinessWallet.h" />
+    <ClInclude Include="PremiumBusinessWallet.h" />
+    <ClInclude Include="PremiumWallet.h" />
+    <ClInclude Include="tandardWallet.h" />
+    <ClInclude Include="Wallet.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,20 +1,73 @@
-// EwalletTP.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include "tandardWallet.h"
+#include "PremiumWallet.h"
+#include "BusinessWallet.h"
+#include "PremiumBusinessWallet.h"
+
+using namespace std;
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    StandardWallet w1("Ali", 1000, "MAD");
+
+    PremiumWallet w2("Sara", 2000, "MAD");
+
+    BusinessWallet* w3 = new BusinessWallet(
+        "Ahmed", 5000, "MAD", "Entreprise A");
+
+    PremiumBusinessWallet* w4 = new PremiumBusinessWallet(
+        "Omar", 10000, "MAD", "Entreprise B");
+
+    // Test des operations
+
+    w1.deposer(500);
+
+    w1.retirer(200);
+
+    w1.payer(100);
+
+    w2.payer(200, "Marjane");
+
+    w1.transferer(300, w2);
+
+    w3->payerFacture(500, "Fournisseur A");
+
+    w4->payerFacture(1000, "Fournisseur B");
+
+    // Utilisation du cashback
+
+    w2.utiliserCashback();
+
+    w4->utiliserCashback();
+
+    cout << "Solde Premium : "
+        << w2.consulter() << endl;
+
+    cout << "Solde Premium Business : "
+        << w4->consulter() << endl;
+
+    // Tableau de pointeurs
+
+    Wallet* tab[4] = { &w1, &w2, w3, w4 };
+
+    // Polymorphisme
+
+    for (int i = 0; i < 4; i++)
+    {
+        tab[i]->afficherType();
+        tab[i]->afficher();
+
+        cout << "-------------------" << endl;
+    }
+
+    // Nombre total de wallets
+
+    Wallet::afficherNbWallets();
+
+    // Liberation de la memoire
+
+    delete w3;
+    delete w4;
+
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

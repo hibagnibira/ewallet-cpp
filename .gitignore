@@ -1,0 +1,8 @@
+@"
+.vs/
+.vscode/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+"@ | Set-Content .gitignore
